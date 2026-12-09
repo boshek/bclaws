@@ -24,6 +24,12 @@ For official versions, visit [bclaws.gov.bc.ca](https://www.bclaws.gov.bc.ca).
 - **4.1** Interpretation and application: supportive housing
 - **4.2** Supportive housing rental units
 - **4.3** Amendments to tenancy agreements:terms and standard terms for supportive housing
+- **4.4** Personal property of tenants in supportive housing rental units
+- **4.5** Landlord's right to enter supportive housing rental unit restricted
+- **4.6** Restricting access by tenants to residential property
+- **4.7** Vacating supportive housing rental units
+- **4.8** Order of possession: weapons
+- **4.9** Minimum compensation
 - **5** This Act cannot be avoided
 - **5.1** Application ofAdministrative Tribunals Act
 - **6** Enforcing rights and obligations of landlords and tenants
@@ -95,7 +101,7 @@ For official versions, visit [bclaws.gov.bc.ca](https://www.bclaws.gov.bc.ca).
 - **56** Application for order ending tenancy early
 - **56.1** Order of possession: tenancy frustrated
 - **57** What happens if a tenant does not leave when tenancy ended
-- **57.1-57.61** Repealed
+- **57.1-57.61** Not in force. Repealed
 - **57.7** Dispute resolution services
 - **58** Determining disputes
 - **59** Starting proceedings
@@ -166,7 +172,7 @@ For official versions, visit [bclaws.gov.bc.ca](https://www.bclaws.gov.bc.ca).
 - **103** Transitional: security deposits
 - **104** Transitional regulations
 - **104.1** Repealed
-- **104.2** Repealed
+- **104.2** Not in force. Repealed
 - **104.3** Transition — fixed term tenancy agreements
 - **105-116** Spent
 - **117** Commencement
@@ -442,6 +448,98 @@ For official versions, visit [bclaws.gov.bc.ca](https://www.bclaws.gov.bc.ca).
   (2) The Lieutenant Governor in Council may, in respect of a tenancy agreement, prescribe exceptions to the requirement under section 14 (2) [amendments to tenancy agreement] that both the landlord and the tenant agree to the amendment of the tenancy agreement to add, remove or change a term other than a standard term.
 
   (3) For the purposes of this section, the Lieutenant Governor in Council may, by regulation, establish requirements, conditions, restrictions or prohibitions in respect of the amendment of tenancy agreements.
+
+
+## Personal property of tenants in supportive housing rental units
+
+
+**4.4** The Lieutenant Governor in Council may prescribe exceptions to the prohibitions under section 26 (3) [seizing or interfering with access to tenant's property] in respect of the seizure of any personal property of a tenant or the prevention or interference with a tenant's access to the tenant's personal property.
+
+
+## Landlord's right to enter supportive housing rental unit restricted
+
+
+**4.5(1)** A landlord may only enter a supportive housing rental unit if one of the following applies:
+
+  - (a) the entry is for a prescribed purpose, during prescribed periods of time or in prescribed circumstances;
+
+  - (b) the purpose for entry is specified in a reasonable term in the written tenancy agreement;
+
+  - (c) in the case of a purpose other than a prescribed purpose under paragraph (a) or a specified purpose in paragraph (b), the landlord, within a prescribed period of time, gives the tenant written notice that includes the following information:
+
+(i) the purpose for entering, which must be reasonable;
+
+(ii) any prescribed information.
+
+  (2) The Lieutenant Governor in Council may, by regulation, establish requirements, conditions, restrictions or prohibitions that apply for the purposes of this section.
+
+
+## Restricting access by tenants to residential property
+
+
+**4.6(1)** The Lieutenant Governor in Council may prescribe exceptions to the prohibition under section 30 (1) (a) [tenant's right of access protected] in respect of the restriction of access to the residential property by a tenant of a supportive housing rental unit.
+
+  (2) For the purposes of this section, the Lieutenant Governor in Council may, by regulation,
+
+  - (a) prescribe circumstances in which, and periods of time during which, a landlord may restrict access to residential property, or part of a residential property,
+
+  - (b) prescribe circumstances in which the approval of the director is required by the landlord to restrict access and establish procedures that apply for that purpose, and
+
+  - (c) establish requirements, conditions, restrictions or prohibitions in respect of prescribed circumstances that apply for the purposes of this section.
+
+  (3) If a period of time is prescribed for the purposes of subsection (2) (a), a landlord or tenant may make an application for dispute resolution, and the director may specify a different period of time during which the landlord may restrict access.
+
+  (4) A regulation made for the purposes of subsection (2) (b) may establish procedures in accordance with which the landlord may make an application to restrict access by applying for dispute resolution, without notice to any other party, to request an interim order for approval to restrict access.
+
+
+## Vacating supportive housing rental units
+
+
+**4.7** The Lieutenant Governor in Council may, in relation to supportive housing rental units, prescribe exceptions to the requirements under section 37 (2) (a) [leaving the rental unit at the end of a tenancy] that, when a tenant vacates the supportive housing rental unit, the tenant is required to leave the rental unit
+
+  - (a) reasonably clean, and
+
+  - (b) undamaged except for reasonable wear and tear.
+
+
+## Order of possession: weapons
+
+
+**4.8(1)** In this section, "weapon" has the prescribed meaning.
+
+  (2) A landlord may make an application for dispute resolution requesting
+
+  - (a) an order ending a tenancy if either of the following applies:
+
+(i) the tenant or a person permitted on the property by the tenant, or by an occupant of the tenant's rental unit, has been in personal possession of a weapon on the residential property;
+
+(ii) the landlord, while in the reasonable exercise of a right or performance of an obligation under the Act or a term of the tenancy agreement, has observed a weapon in plain view in the tenant's rental unit, and
+
+  - (b) an order granting the landlord possession of the rental unit.
+
+  (3) The director may make an order specifying the date on which the tenancy ends and the effective date of the order of possession if the director is satisfied that
+
+  - (a) the tenant or a person permitted on the property by the tenant, or by an occupant of the tenant's rental unit, has been in personal possession of a weapon on the residential property, or
+
+  - (b) the landlord, while in the reasonable exercise of a right or performance of an obligation under the Act or a term of the tenancy agreement, has observed a weapon in plain view in the tenant's rental unit.
+
+  (4) The Lieutenant Governor in Council may prescribe the following:
+
+  - (a) factors that the director must or must not consider when resolving a dispute under this section;
+
+  - (b) circumstances in which the director must dismiss the landlord's application.
+
+
+## Minimum compensation
+
+
+**4.9(1)** Despite sections 7 [liability for not complying with this Act or a tenancy agreement] and 67 [director's orders: compensation for damage or loss], the Lieutenant Governor in Council may, by regulation, prescribe a minimum amount of compensation that a landlord is to pay a tenant if the landlord has not complied with a prescribed provision of this Act, a prescribed provision of the regulations or a prescribed term of the tenancy agreement.
+
+  (2) The Lieutenant Governor in Council may, by regulation, provide for matters related to determining the minimum amounts of compensation that apply to different prescribed provisions of this Act, different prescribed provisions of the regulations or different prescribed terms of tenancy agreements, including
+
+  - (a) entitlement to minimum amounts of compensation, and
+
+  - (b) different amounts of compensation or different formulas related to compensation.
 
 
 ## This Act cannot be avoided
@@ -1914,7 +2012,7 @@ For official versions, visit [bclaws.gov.bc.ca](https://www.bclaws.gov.bc.ca).
   (4) If a landlord is entitled to claim compensation from an overholding tenant under subsection (3) and a new tenant brings proceedings against the landlord to enforce the new tenant's right to possess or occupy the rental unit that is occupied by the overholding tenant, the landlord may apply to add the overholding tenant as a party to the proceedings.
 
 
-## Repealed
+## Not in force. Repealed
 
 
 **57.1-57.61** [Not in force. Repealed 2026-12-19.]
@@ -2801,7 +2899,7 @@ For official versions, visit [bclaws.gov.bc.ca](https://www.bclaws.gov.bc.ca).
 
   - (f) by any other means of service provided for in the regulations.
 
-  (2) An application by a landlord under section 55 [order of possession for the landlord], 56 [application for order ending tenancy early] or 56.1 [order of possession: tenancy frustrated] must be given to the tenant in one of the following ways:
+  (2) An application by a landlord under section 4.8 [order of possession: weapons], 55 [order of possession for the landlord], 56 [application for order ending tenancy early] or 56.1 [order of possession: tenancy frustrated] must be given to the tenant in one of the following ways:
 
   - (a) by leaving a copy with the tenant;
 
@@ -2814,6 +2912,8 @@ For official versions, visit [bclaws.gov.bc.ca](https://www.bclaws.gov.bc.ca).
   - (e) [Repealed 2023-47-98.]
 
   - (f) by any other means of service provided for in the regulations.
+
+  (2.1) If a record is required to be given or served on a tenant or landlord of a supportive housing rental unit under section 88 or subsection (1) or (2) of this section, in prescribed circumstances, the record must be given or served by the means of service provided for in the regulations.
 
   (3) A notice given under section 87.5 [notice of administrative penalty] must be given in one of the following ways:
 
@@ -3159,7 +3259,11 @@ For official versions, visit [bclaws.gov.bc.ca](https://www.bclaws.gov.bc.ca).
 
   - (d) respecting personal property of tenants;
 
-  - (e) respecting restrictions to tenant's access or landlord's entry in respect of residential property.
+  - (e) respecting restrictions to tenant's access or landlord's entry in respect of residential property;
+
+  - (f) respecting weapons and the ending of a tenancy for the purposes of section 4.8 [order of possession: weapons];
+
+  - (g) respecting minimum amounts of compensation for the purposes of section 4.9 [minimum compensation].
 
   (3) In making regulations under this Act, the Lieutenant Governor in Council may
 
@@ -3248,7 +3352,7 @@ For official versions, visit [bclaws.gov.bc.ca](https://www.bclaws.gov.bc.ca).
 **104.1** [Repealed 2023-47-105.]
 
 
-## Repealed
+## Not in force. Repealed
 
 
 **104.2** [Not in force. Repealed 2026-12-19.]
