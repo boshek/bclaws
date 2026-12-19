@@ -116,13 +116,21 @@ but does not include
 
   - (b) to take demand-side measures and to conserve energy, including the objective of the authority reducing its expected increase in demand for electricity by the year 2020 by at least 66%;
 
-  - (c) to generate at least 93% of the electricity in British Columbia from clean or renewable resources and to build the infrastructure necessary to transmit that electricity;
+  - (c) by 2030, to ensure that 100% of the electricity generated in British Columbia and supplied to the integrated grid is generated from clean or renewable resources, and to ensure that the infrastructure necessary to transmit that electricity is built;
 
   - (d) to use and foster the development in British Columbia of innovative technologies that support energy conservation and efficiency and the use of clean or renewable resources;
 
   - (e) to ensure the authority's ratepayers receive the benefits of the heritage assets and to ensure the benefits of the heritage contract under the BC Hydro Public Power Legacy and Heritage Contract Act continue to accrue to the authority's ratepayers;
 
   - (f) to ensure the authority's rates remain among the most competitive of rates charged by public utilities in North America;
+
+  - (f.1) to ensure that changes to the authority's rates
+
+(i) are reasonably predictable, and
+
+(ii) are reasonably consistent from year to year;
+
+  - (f.2) to ensure that increases to the authority's rates do not exceed cumulative inflation;
 
   - (g) to reduce BC greenhouse gas emissions
 
@@ -135,6 +143,8 @@ but does not include
 (iv) by 2050 and for each subsequent calendar year to at least 80% less than the level of those emissions in 2007, and
 
 (v) by such other amounts as determined under the Climate Change Accountability Act;
+
+  - (g.1) to ensure that the authority holds rights to a sufficient amount of clean or renewable electricity to enable British Columbia to meet the objective set out in paragraph (g);
 
   - (h) to encourage the switching from one kind of energy source or use to another that decreases greenhouse gas emissions in British Columbia;
 
