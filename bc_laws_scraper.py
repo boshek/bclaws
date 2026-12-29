@@ -95,11 +95,12 @@ class BCLawsScraper:
 
     def fetch_document_content(
         self, doc_id: str, if_modified_since: str | None = None
-    ) -> tuple[str | None, str | None]:
+    ) -> tuple[str, str | None, str | None]:
         """Fetch the actual XHTML content of a document.
 
-        Returns (content, last_modified). If the server responds with 304, content
-        is None and last_modified is None. On error, both are None.
+        Returns (status, content, last_modified) where status is one of
+        'ok', 'not_modified' (304), 'not_found' (404) or 'error'. content and
+        last_modified are only set when status is 'ok'.
         """
         url = f"{self.DOCUMENT_URL}/{doc_id}"
         headers = {}
@@ -109,20 +110,20 @@ class BCLawsScraper:
             response = self.session.get(url, timeout=30, headers=headers)
 
             if response.status_code == 304:
-                return None, None
+                return "not_modified", None, None
 
             if response.status_code == 404:
-                return None, None
+                return "not_found", None, None
 
             response.raise_for_status()
             last_modified = response.headers.get("Last-Modified")
-            return response.text, last_modified
+            return "ok", response.text, last_modified
         except requests.exceptions.RequestException as e:
             logger.error(f"Error fetching content for {doc_id}: {e}")
-            return None, None
+            return "error", None, None
         except Exception as e:
             logger.error(f"Unexpected error fetching content for {doc_id}: {e}")
-            return None, None
+            return "error", None, None
 
     def xhtml_to_markdown(self, xhtml: str, title: str) -> str:
         """Convert XHTML document to clean markdown"""
@@ -301,14 +302,17 @@ class BCLawsScraper:
 
         # Step 2: Fetch content, using the stored Last-Modified date for conditional GET
         if_modified_since = (manifest or {}).get(doc_id)
-        content, last_modified = self.fetch_document_content(
+        fetch_status, content, last_modified = self.fetch_document_content(
             metadata["id"], if_modified_since=if_modified_since
         )
 
-        if content is None and last_modified is None:
-            if if_modified_since:
-                logger.info(f"Unchanged (304): {metadata['title']}")
-                return True, "unchanged"
+        if fetch_status == "not_modified":
+            logger.info(f"Unchanged (304): {metadata['title']}")
+            return True, "unchanged"
+        if fetch_status == "not_found":
+            logger.warning(f"Content not found for {doc_id} ({metadata['id']})")
+            return False, "not_found"
+        if fetch_status != "ok" or content is None:
             logger.warning(f"Failed to fetch content for {doc_id}")
             return False, "error"
 
