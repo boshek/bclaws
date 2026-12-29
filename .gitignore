@@ -48,3 +48,6 @@ Thumbs.db
 htmlcov/
 
 .claude/
+
+# Scraper state: cached in GitHub Actions, not committed (it churns every run)
+laws/manifest.json
