@@ -85,6 +85,13 @@ class BCLawsScraper:
                 if full_id and title:
                     return {"id": full_id, "title": title, "base_id": doc_id}
 
+            # Larger acts keep the document one level down, in an "Act" folder.
+            for elem in root.findall("dir"):
+                if elem.findtext("CIVIX_DOCUMENT_TITLE") == "Act":
+                    act_folder = elem.findtext("CIVIX_DOCUMENT_ID")
+                    if act_folder:
+                        return self._act_folder_document(act_folder, doc_id)
+
             return None
         except requests.exceptions.RequestException as e:
             logger.error(f"Error fetching metadata for {doc_id}: {e}")
@@ -92,6 +99,21 @@ class BCLawsScraper:
         except Exception as e:
             logger.error(f"Unexpected error for {doc_id}: {e}")
             return None
+
+    def _act_folder_document(self, folder_id: str, base_id: str) -> dict[str, str] | None:
+        """Pick the whole-act document from an "Act" folder.
+
+        The folder holds either one document, or one per Part plus a combined
+        "<id>_multi" document with the full act. Prefer the combined one so each
+        law stays a single file.
+        """
+        docs = [e for e in self._fetch_index(folder_id) if e["type"] == "document" and e["title"]]
+        if not docs:
+            return None
+        doc = next((d for d in docs if d["id"].endswith("_multi")), docs[0])
+        # Some combined titles carry the citation, e.g. "Local Government Act [RSBC 2015] c. 1".
+        title = re.sub(r"\s*\[[^\]]+\]\s*c\.\s*\S+\s*$", "", doc["title"]).strip()
+        return {"id": doc["id"], "title": title, "base_id": base_id}
 
     def fetch_document_content(
         self, doc_id: str, if_modified_since: str | None = None

@@ -39,6 +39,10 @@ Scrape all BC legislation from bclaws.gov.bc.ca, convert to markdown, store in G
 - Content is XHTML, not plain XML
 - Structure uses div.section, proper heading tags
 - Includes table of contents, section numbers, text
+- Larger acts (Motor Vehicle Act, Strata Property Act, Local Government Act, ~26 in all) have no
+  document in their act folder, only an "Act" subfolder. It holds one document, or one per Part
+  plus a combined `<id>_multi` document; the scraper uses the combined one. Their titles can carry
+  the citation ("Local Government Act [RSBC 2015] c. 1"), which is stripped for the filename.
 
 ## Known Good
 - Table of contents formatting
