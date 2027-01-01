@@ -186,7 +186,12 @@ class BCLawsScraper:
             if table:
                 for row in table.find_all("tr"):
                     cells = row.find_all("td")
-                    if len(cells) >= 2:
+                    if len(cells) == 1 and self._classes(cells[0]) & {"part", "division"}:
+                        # Part / Division / Schedule rows span the whole table
+                        heading = self.clean_text(cells[0].get_text(separator=" ", strip=True))
+                        if heading:
+                            markdown.append(f"- *{heading}*")
+                    elif len(cells) >= 2:
                         # Second cell has the number, third has the title
                         num = cells[1].get_text(strip=True)
                         title = cells[2].get_text(strip=True) if len(cells) > 2 else ""
@@ -194,51 +199,112 @@ class BCLawsScraper:
                             markdown.append(f"- **{num}** {title}")
             markdown.append("\n---\n")
 
-        # Extract all sections
-        sections = soup.find_all("div", class_="section")
-        for section in sections:
-            # Section heading
-            heading = section.find("h4")
-            if heading:
-                heading_text = heading.get_text(strip=True)
-                markdown.append(f"\n## {heading_text}\n")
-
-            # Section paragraphs
-            for para in section.find_all(["p"]):
-                # Get section number
-                secnum = para.find("span", class_="secnum")
-                if secnum:
-                    num_text = secnum.get_text(strip=True)
-                    # Remove the number from the paragraph text
-                    for span in secnum.find_all("span"):
-                        span.decompose()
-                    secnum.decompose()
-
-                    para_text = self.clean_text(
-                        para.get_text(separator=" ", strip=True)
-                    )
-                    if para_text:
-                        markdown.append(f"\n**{num_text}** {para_text}\n")
-                else:
-                    para_text = self.clean_text(
-                        para.get_text(separator=" ", strip=True)
-                    )
-
-                    if para_text and not para_text.startswith("Copyright"):
-                        raw_class = para.get("class") or ""
-                        classes = set(
-                            raw_class.split()
-                            if isinstance(raw_class, str)
-                            else raw_class
-                        )
-                        if "sub" in classes:
-                            markdown.append(f"  {para_text}\n")
-                        elif "para" in classes:
-                            markdown.append(f"  - {para_text}\n")
-                        else:
-                            markdown.append(f"{para_text}\n")
+        # Walk the body in document order: sections, plus the Part / Division /
+        # Schedule headings, schedule text, notes and tables that sit between them.
+        for el in soup.find_all(["div", "p", "table"]):
+            if el.find_parent("div", class_="section") or self._in_front_matter(el):
+                continue
+            if el.name == "div":
+                if "section" in self._classes(el):
+                    self._section_to_markdown(el, markdown)
+            elif el.name == "table":
+                if not el.find_parent(["table", "p"]):
+                    table_md = self._table_to_markdown(el)
+                    if table_md:
+                        markdown.append(f"\n{table_md}\n")
+            elif not el.find_parent(["p", "table"]):
+                self._between_sections_to_markdown(el, markdown)
 
         return "\n".join(markdown)
+
+    # act:currency holds "This Act is current to …", which changes weekly on every act.
+    FRONT_MATTER_IDS = {"toolBar", "header", "title", "contents", "act:currency"}
+
+    @staticmethod
+    def _classes(el) -> set[str]:
+        raw = el.get("class") or ""
+        return set(raw.split() if isinstance(raw, str) else raw)
+
+    def _in_front_matter(self, el) -> bool:
+        """Toolbar, currency header, title block and contents are handled separately."""
+        if el.get("id") in self.FRONT_MATTER_IDS:
+            return True
+        return any(p.get("id") in self.FRONT_MATTER_IDS for p in el.parents if p.name == "div")
+
+    def _between_sections_to_markdown(self, para, markdown: list[str]) -> None:
+        text = self.clean_text(para.get_text(separator=" ", strip=True))
+        if not text or text.startswith(("Copyright", "Assented to")):
+            return
+        classes = self._classes(para)
+        bold = para.find(["strong", "b"])
+        all_bold = bool(bold) and self.clean_text(bold.get_text(separator=" ", strip=True)) == text
+        if classes & {"part", "division", "bold"} or (all_bold and len(text) < 150):
+            # Part 1 — …, Division 2 — …, Schedule 1 / Schedule of Standard Bylaws,
+            # and unclassed bold lines used as headings inside schedules
+            markdown.append(f"\n## {text}\n")
+        elif "ednote" in classes:
+            markdown.append(f"\n*{text}*\n")
+        elif any(c.startswith("schIndent") and c[-1].isdigit() and int(c[-1]) >= 2 for c in classes):
+            markdown.append(f"  - {text}\n")
+        else:
+            markdown.append(f"{text}\n")
+
+    def _table_to_markdown(self, table) -> str:
+        rows = []
+        for tr in table.find_all("tr"):
+            cells = [
+                self.clean_text(td.get_text(separator=" ", strip=True)).replace("|", "\\|")
+                for td in tr.find_all(["td", "th"])
+            ]
+            if any(cells):
+                rows.append(cells)
+        if not rows or rows[0][0].startswith("Copyright"):
+            return ""
+        width = max(len(r) for r in rows)
+        rows = [r + [""] * (width - len(r)) for r in rows]
+        keep = [i for i in range(width) if any(r[i] for r in rows)]  # drop spacer columns
+        rows = [[r[i] for i in keep] for r in rows]
+        lines = ["| " + " | ".join(rows[0]) + " |", "|" + " --- |" * len(keep)]
+        lines += ["| " + " | ".join(r) + " |" for r in rows[1:]]
+        return "\n".join(lines)
+
+    def _section_to_markdown(self, section, markdown: list[str]) -> None:
+        # Section heading
+        heading = section.find("h4")
+        if heading:
+            heading_text = heading.get_text(strip=True)
+            markdown.append(f"\n## {heading_text}\n")
+
+        # Section paragraphs
+        for para in section.find_all(["p"]):
+            # Get section number
+            secnum = para.find("span", class_="secnum")
+            if secnum:
+                num_text = secnum.get_text(strip=True)
+                # Remove the number from the paragraph text
+                for span in secnum.find_all("span"):
+                    span.decompose()
+                secnum.decompose()
+
+                para_text = self.clean_text(
+                    para.get_text(separator=" ", strip=True)
+                )
+                if para_text:
+                    markdown.append(f"\n**{num_text}** {para_text}\n")
+            else:
+                para_text = self.clean_text(
+                    para.get_text(separator=" ", strip=True)
+                )
+
+                if para_text and not para_text.startswith("Copyright"):
+                    classes = self._classes(para)
+                    if "sub" in classes:
+                        markdown.append(f"  {para_text}\n")
+                    elif "para" in classes:
+                        markdown.append(f"  - {para_text}\n")
+                    else:
+                        markdown.append(f"{para_text}\n")
+
 
     def get_output_path(self, title: str, doc_type: str = "statute") -> Path:
         """Generate organized output path"""
