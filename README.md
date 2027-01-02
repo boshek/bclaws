@@ -47,6 +47,10 @@ The GitHub Actions workflow runs weekly (every Sunday at 2 AM UTC) and automatic
 
 You can also trigger the workflow manually from the Actions tab.
 
+### Corrections
+
+Not every change to a law file is an amendment. When the archive itself was wrong (a law missing, or a stale copy), the fix is recorded in [`laws/corrections.json`](laws/corrections.json) so those changes can be told apart from real amendments in the git history.
+
 ## Data Source
 
 All content is sourced from the [BC Laws API](https://www.bclaws.gov.bc.ca/civix/content/complete/statreg/) under the [King's Printer Licence](https://www2.gov.bc.ca/gov/content/home/copyright).

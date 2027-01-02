@@ -1,0 +1,47 @@
+{
+  "about": "Archive corrections: changes to law files that are NOT amendments to the law. Each entry applies to the first commit on or after 'since' that changes each listed law. Consumers (e.g. a front end or feed) should label those changes as corrections and keep them out of amendment lists.",
+  "corrections": [
+    {
+      "id": "act-subfolder-stale",
+      "since": "2027-01-01",
+      "kind": "stale",
+      "laws": [
+        "Escheat_Act",
+        "Insurance_Act"
+      ],
+      "note": "The scraper skipped acts stored in an \"Act\" subfolder on bclaws, so these copies were frozen at the 2025-12-20 import. Escheat Act's s. 12 heading had changed on bclaws at an unknown earlier date; Insurance Act was the superseded RSBC 1996 c. 226 text and is replaced by the current RSBC 2012 c. 1."
+    },
+    {
+      "id": "act-subfolder-missing",
+      "since": "2027-01-01",
+      "kind": "missing",
+      "laws": [
+        "Business_Corporations_Act",
+        "Business_Practices_and_Consumer_Protection_Act",
+        "Community_Charter",
+        "Election_Act",
+        "Environmental_Management_Act",
+        "Family_Law_Act",
+        "Financial_Institutions_Act",
+        "Forest_Act",
+        "Freedom_of_Information_and_Protection_of_Privacy_Act",
+        "Income_Tax_Act",
+        "Land_Title_Act",
+        "Local_Government_Act",
+        "Maa_nulth_First_Nations_Final_Agreement_Act",
+        "Motor_Vehicle_Act",
+        "Nisgaa_Final_Agreement_Act",
+        "Protected_Areas_of_British_Columbia_Act",
+        "Provincial_Sales_Tax_Act",
+        "Recall_and_Initiative_Act",
+        "School_Act",
+        "Strata_Property_Act",
+        "Tlaamin_Final_Agreement_Act",
+        "Tsawwassen_First_Nation_Final_Agreement_Act",
+        "Vancouver_Charter",
+        "Workers_Compensation_Act"
+      ],
+      "note": "Missing from the archive until now because the scraper skipped acts stored in an \"Act\" subfolder on bclaws. Added late, not newly enacted."
+    }
+  ]
+}
