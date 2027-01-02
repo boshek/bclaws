@@ -44,6 +44,13 @@ Scrape all BC legislation from bclaws.gov.bc.ca, convert to markdown, store in G
   plus a combined `<id>_multi` document; the scraper uses the combined one. Their titles can carry
   the citation ("Local Government Act [RSBC 2015] c. 1"), which is stripped for the filename.
 
+## Converter Notes
+- The body is walked in document order. Besides `div.section`, it keeps what sits between sections:
+  Part / Division / Schedule headings (`p.part`, `p.division`, `p.bold`, or a fully bold line),
+  schedule text, editorial notes and tables. Headings are written as `## `, like sections.
+- `div#act:currency` ("This Act is current to …") is skipped: it changes weekly on every act.
+- Archive fixes that change law files without a legal amendment go in `laws/corrections.json`.
+
 ## Known Good
 - Table of contents formatting
 - Quote handling (no spaces inside quotes)
