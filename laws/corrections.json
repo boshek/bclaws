@@ -385,6 +385,26 @@
         "Zero_Emission_Vehicles_Act"
       ],
       "note": "The converter used to drop everything between sections: Part, Division and Schedule headings, schedule text, editorial notes and tables. This change adds them back. No existing text changed."
+    },
+    {
+      "id": "tables-merged-cells",
+      "since": "2027-01-02",
+      "kind": "format",
+      "laws": [
+        "Business_Practices_and_Consumer_Protection_Act",
+        "Drainage_Ditch_and_Dike_Act",
+        "International_Credentials_Recognition_Act",
+        "Land_Title_Act",
+        "Land_Transfer_Form_Act",
+        "Maa_nulth_First_Nations_Final_Agreement_Act",
+        "Nisgaa_Final_Agreement_Act",
+        "Personal_Property_Security_Act",
+        "School_Act",
+        "Tlaamin_Final_Agreement_Act",
+        "Tsawwassen_First_Nation_Final_Agreement_Act",
+        "Workers_Compensation_Act"
+      ],
+      "note": "Tables with merged cells had values in the wrong columns, nested (a)/(b) lists became extra columns, and layout-only tables showed as sparse grids. This change fixes the table layout. The law text did not change."
     }
   ]
 }

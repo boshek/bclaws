@@ -4,6 +4,7 @@ BC Laws Scraper
 Fetches all BC legislation from bclaws.gov.bc.ca and converts to markdown
 """
 
+import copy
 import json
 import logging
 import re
@@ -249,21 +250,80 @@ class BCLawsScraper:
         else:
             markdown.append(f"{text}\n")
 
-    def _table_to_markdown(self, table) -> str:
-        rows = []
-        for tr in table.find_all("tr"):
-            cells = [
-                self.clean_text(td.get_text(separator=" ", strip=True)).replace("|", "\\|")
-                for td in tr.find_all(["td", "th"])
+    @staticmethod
+    def _own_rows(table) -> list:
+        """Rows of this table only, not of tables nested in its cells."""
+        return [tr for tr in table.find_all("tr") if tr.find_parent("table") is table]
+
+    def _cell_text(self, cell) -> str:
+        """Cell text, with any nested table (usually an (a)/(b) list) kept inside the cell as lines."""
+        # Work on a copy: the document walk has already listed every table, and editing
+        # the tree here would make a nested table look top-level and be written twice.
+        cell = copy.copy(cell)
+        nested = [t for t in cell.find_all("table") if t.find_parent(["td", "th"]) is cell]
+        for i, t in enumerate(nested):
+            lines = [
+                " ".join(filter(None, (self._cell_text(c) for c in tr.find_all(["td", "th"], recursive=False))))
+                for tr in self._own_rows(t)
             ]
-            if any(cells):
-                rows.append(cells)
+            t.replace_with(f" \x00{i}\x00 ")
+            nested[i] = "<br>".join(filter(None, lines))
+        text = self.clean_text(cell.get_text(separator=" ", strip=True))
+        for i, lines in enumerate(nested):
+            text = text.replace(f"\x00{i}\x00", f"<br>{lines}" if lines else "")
+        return re.sub(r"\s*<br>\s*", "<br>", text).replace("|", "\\|").strip()
+
+    def _table_grid(self, table) -> list[list[str]]:
+        """Lay the table out as a grid, honouring rowspan and colspan.
+
+        A merged cell's text goes in its top-left slot; the slots it covers stay empty.
+        """
+        grid, covered = [], {}  # covered: column -> rows still taken by a rowspan above
+        for tr in self._own_rows(table):
+            row, col = [], 0
+            cells = iter(tr.find_all(["td", "th"], recursive=False))
+            while True:
+                if covered.get(col, 0) > 0:
+                    covered[col] -= 1
+                    row.append("")
+                    col += 1
+                    continue
+                cell = next(cells, None)
+                if cell is None:
+                    break
+                span_cols = max(1, int(cell.get("colspan") or 1))
+                span_rows = max(1, int(cell.get("rowspan") or 1))
+                row += [self._cell_text(cell)] + [""] * (span_cols - 1)
+                if span_rows > 1:
+                    for c in range(col, col + span_cols):
+                        covered[c] = span_rows - 1
+                col += span_cols
+            # Columns to the right still covered by a rowspan
+            for c in sorted(k for k, v in covered.items() if k >= col and v > 0):
+                row += [""] * (c - len(row)) + [""]
+                covered[c] -= 1
+            grid.append(row)
+        return grid
+
+    def _table_to_markdown(self, table) -> str:
+        rows = [r for r in self._table_grid(table) if any(r)]
         if not rows or rows[0][0].startswith("Copyright"):
             return ""
         width = max(len(r) for r in rows)
         rows = [r + [""] * (width - len(r)) for r in rows]
         keep = [i for i in range(width) if any(r[i] for r in rows)]  # drop spacer columns
         rows = [[r[i] for i in keep] for r in rows]
+
+        # A table used only for layout (e.g. a contents list) has one filled cell per row.
+        # Write it as a list, indented by the column the text sits in.
+        if len(keep) > 1 and len(rows) >= 3 and sum(sum(map(bool, r)) == 1 for r in rows) >= 0.8 * len(rows):
+            lines = []
+            for r in rows:
+                for depth, text in enumerate(r):
+                    if text:
+                        lines.append(f"{'  ' * depth}- {text}")
+            return "\n".join(lines)
+
         lines = ["| " + " | ".join(rows[0]) + " |", "|" + " --- |" * len(keep)]
         lines += ["| " + " | ".join(r) + " |" for r in rows[1:]]
         return "\n".join(lines)
