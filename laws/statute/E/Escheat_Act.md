@@ -17,6 +17,7 @@ For official versions, visit [bclaws.gov.bc.ca](https://www.bclaws.gov.bc.ca).
 
 ## Contents
 
+- *Part 1 — Escheats*
 - **1** Escheated land may be taken by Attorney General
 - **1.1** Delegation by Attorney General
 - **2** Action for possession
@@ -31,9 +32,10 @@ For official versions, visit [bclaws.gov.bc.ca](https://www.bclaws.gov.bc.ca).
 - **9** Estate administration — escheat inquiry
 - **10** Supreme Court order for inquiry
 - **11** Sale of escheated land
-- **12** Powers of Attorney General to dispose of land
+- **12** Powers of Attorney General to dispose of property
 - **13** Money under section 12 free from claims
 - **14** Property Crown granted that has escheated
+- *Part 2 — Operation of Water Systems Property*
 - **15** Definitions
 - **16** Fees and charges
 - **17** Authority to cease providing water
@@ -44,6 +46,9 @@ For official versions, visit [bclaws.gov.bc.ca](https://www.bclaws.gov.bc.ca).
 - **22** Power to make regulations
 
 ---
+
+
+## Part 1 — Escheats
 
 
 ## Escheated land may be taken by Attorney General
@@ -244,7 +249,7 @@ For official versions, visit [bclaws.gov.bc.ca](https://www.bclaws.gov.bc.ca).
   - (b) give a preference, in making any such sale, to a person who has a legal or moral claim on the person to whom the land had belonged.
 
 
-## Powers of Attorney General to dispose of land
+## Powers of Attorney General to dispose of property
 
 
 **12** If any property or any interest, legal or equitable, in it, has escheated or become forfeited to the government, the Attorney General may do one or more of the following:
@@ -290,6 +295,9 @@ For official versions, visit [bclaws.gov.bc.ca](https://www.bclaws.gov.bc.ca).
   - (b) forward a notice of the cancellation to the registrar of the land title district in which the land is located.
 
   (5) The registrar of land titles must file the notice and, if the title to the land is registered, make a reference to it in the appropriate register against the title to the land to which the notice relates.
+
+
+## Part 2 — Operation of Water Systems Property
 
 
 ## Definitions
