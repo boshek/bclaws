@@ -1,0 +1,30 @@
+name: Tests
+
+on:
+  pull_request:
+    paths:
+      - 'bc_laws_scraper.py'
+      - 'tests/**'
+      - 'requirements.txt'
+      - '.github/workflows/tests.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - uses: astral-sh/setup-uv@v6
+
+    - name: Install dependencies
+      run: uv pip install --system -r requirements.txt
+
+    - name: Run tests
+      run: python -m unittest discover tests -v

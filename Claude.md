@@ -50,6 +50,10 @@ Scrape all BC legislation from bclaws.gov.bc.ca, convert to markdown, store in G
   schedule text, editorial notes and tables. Headings are written as `## `, like sections.
 - `div#act:currency` ("This Act is current to …") is skipped: it changes weekly on every act.
 - Archive fixes that change law files without a legal amendment go in `laws/corrections.json`.
+- Tables: rowspan/colspan are laid out as a grid so values stay in their columns; a nested table
+  (usually an (a)/(b) list) stays inside its cell, joined with `<br>`; a table with one filled cell
+  per row is layout (e.g. a contents list) and is written as an indented list.
+- Tests: `uv run --with-requirements requirements.txt python -m unittest discover tests`
 
 ## Known Good
 - Table of contents formatting
